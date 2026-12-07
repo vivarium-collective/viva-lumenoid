@@ -18,25 +18,26 @@
 <main class="study-page">
 
 
+<div class="study-sticky-head" id="study-head">
 <header class="study-header">
-  <div style="display:flex; align-items:flex-start; gap:14px; justify-content:space-between;">
-  <div class="study-head-main" style="min-width:0; flex:1 1 auto">
-  <div style="display:flex; align-items:center; gap:12px; min-width:0; flex-wrap:wrap">
-  <h1 class="study-title" style="margin:0">
-    <span class="study-name" id="study-name" data-slug="bm-r5-explicit-3d-confinement" data-study-kind="computational" title="bm-r5-explicit-3d-confinement" data-edit-kind="study" data-edit-field="title" data-edit-value="Explicit 3D cell confinement" data-edit-label="Title">Explicit 3D cell confinement</span>
-    
-  </h1>
-  </div>
-  <p id="study-question-headline" class="study-question-headline" title="Do growing 3D epithelial cells become taller when the basement membrane relaxes slowly?
-" data-edit-kind="study" data-edit-field="question" data-edit-value="Do growing 3D epithelial cells become taller when the basement membrane relaxes slowly?
-" data-edit-multiline data-edit-label="Question"><span class="q-glyph">Q</span> <span class="study-question-headline-text">Do growing 3D epithelial cells become taller when the basement membrane relaxes slowly?
-</span></p>
-  </div>
-  <span class="study-header-actions" style="display:inline-flex; gap:10px; flex-shrink:0; align-items:center;">
-    
+  
+  <div class="study-head-bar">
     <span id="study-axis-markers" data-slug="bm-r5-explicit-3d-confinement" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
-    
+    <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
+      <button type="button" id="study-export-btn" class="btn-mini" aria-haspopup="true" aria-expanded="false" title="Shortcuts — open in the browser or download (report, notebook, figures)">Shortcuts ▾</button>
+      <div id="study-export-menu" role="menu" style="display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);z-index:70;min-width:190px;padding:4px">
+        <div class="study-export-sec">Report</div>
+        <button type="button" id="study-report-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportOpen(event, 'bm-r5-explicit-3d-confinement')">Open in browser</button>
+        <button type="button" id="study-report-dl" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportDownload(event, 'bm-r5-explicit-3d-confinement')">Download HTML</button>
+        <div class="study-export-sec">Notebook</div>
+        <button type="button" id="study-nb-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookOpen(event, 'bm-r5-explicit-3d-confinement')">Open in browser</button>
+        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'bm-r5-explicit-3d-confinement', '')">Download .ipynb</button>
+        <div class="study-export-sec">Figures</div>
+        <button type="button" id="study-fig-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresOpen(event, 'bm-r5-explicit-3d-confinement')">Open in browser</button>
+        <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 'bm-r5-explicit-3d-confinement')">Download (zip)</button>
+      </div>
+    </span>
     
     <span id="study-nav" class="study-nav" data-investigation="" style="display:none">
       <button type="button" id="study-prev" class="btn-mini study-nav-btn" title="Previous study" aria-label="Previous study">←</button>
@@ -46,9 +47,27 @@
       </span>
       <button type="button" id="study-next" class="btn-mini study-nav-btn" title="Next study" aria-label="Next study">→</button>
     </span>
-  </span>
   </div>
+  <h1 class="study-title" style="margin:0">
+    <span class="study-name" id="study-name" data-slug="bm-r5-explicit-3d-confinement" data-study-kind="computational" title="bm-r5-explicit-3d-confinement" data-edit-kind="study" data-edit-field="title" data-edit-value="Explicit 3D cell confinement" data-edit-label="Title">Explicit 3D cell confinement</span>
+  </h1>
+  <p id="study-question-headline" class="study-question-headline q-collapsed" title="Do growing 3D epithelial cells become taller when the basement membrane relaxes slowly?
+" data-edit-kind="study" data-edit-field="question" data-edit-value="Do growing 3D epithelial cells become taller when the basement membrane relaxes slowly?
+" data-edit-multiline data-edit-label="Question"><button type="button" class="q-toggle" aria-expanded="false" title="Show / hide the research question" onclick="window._toggleStudyQuestion && window._toggleStudyQuestion(event)"><span class="q-glyph">Q</span><span class="q-caret" aria-hidden="true">▸</span></button><span class="study-question-headline-text">Do growing 3D epithelial cells become taller when the basement membrane relaxes slowly?
+</span></p>
 </header>
+<script>
+// Collapsible research question: toggle the one-line clamp on the Q headline.
+// stopPropagation so clicking the Q glyph never opens the inline-edit on the <p>.
+window._toggleStudyQuestion = function (ev) {
+  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+  var p = document.getElementById('study-question-headline');
+  if (!p) return;
+  var collapsed = p.classList.toggle('q-collapsed');
+  var btn = p.querySelector('.q-toggle');
+  if (btn) btn.setAttribute('aria-expanded', String(!collapsed));
+};
+</script>
 
 
 
@@ -84,23 +103,22 @@
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6"/><path d="M6 12h6a4 4 0 0 0 4-4V11"/></svg>
     <span class="pillar-label">Decide</span>
   </button>
-  
-  <span class="study-dl study-export-wrap" style="margin-left:auto; align-self:center; position:relative; display:inline-flex">
-    <button type="button" id="study-export-btn" class="btn-mini" aria-haspopup="true" aria-expanded="false" title="Shortcuts — open in the browser or download (report, notebook, figures)">Shortcuts ▾</button>
-    
-    <div id="study-export-menu" role="menu" style="display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);z-index:70;min-width:190px;padding:4px">
-      <div class="study-export-sec">Report</div>
-      <button type="button" id="study-report-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportOpen(event, 'bm-r5-explicit-3d-confinement')">Open in browser</button>
-      <button type="button" id="study-report-dl" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportDownload(event, 'bm-r5-explicit-3d-confinement')">Download HTML</button>
-      <div class="study-export-sec">Notebook</div>
-      <button type="button" id="study-nb-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookOpen(event, 'bm-r5-explicit-3d-confinement')">Open in browser</button>
-      <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'bm-r5-explicit-3d-confinement', '')">Download .ipynb</button>
-      <div class="study-export-sec">Figures</div>
-      <button type="button" id="study-fig-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresOpen(event, 'bm-r5-explicit-3d-confinement')">Open in browser</button>
-      <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 'bm-r5-explicit-3d-confinement')">Download (zip)</button>
-    </div>
-  </span>
 </nav>
+</div>
+<script>
+// Collapse the sticky header to a single-line (cut-off) title when scrolled — the
+// badges + question hide and the tabs stay pinned at top. Classic position:sticky
+// "stuck" detector: top:-1px makes the header clip 1px once pinned, so its
+// IntersectionObserver ratio drops below 1 exactly when it becomes stuck. Works
+// regardless of which ancestor is the scroll container.
+(function () {
+  var head = document.getElementById('study-head');
+  if (!head || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    head.classList.toggle('scrolled', es[0].intersectionRatio < 1);
+  }, { threshold: [1] }).observe(head);
+})();
+</script>
 <style>
 /* Task 4: header restructure — kind tag, promoted question, tightened status row.
    The 6-axis stepper + gate-status colors below are carried over verbatim from
@@ -116,7 +134,32 @@
 .study-question-headline>.ie-pencil{right:6px;top:1px}
 h1.study-title .study-name.ie-editable{padding-right:36px}
 h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
-.study-question-headline .q-glyph{display:inline-block;font-size:0.78em;font-weight:700;font-family:ui-monospace,monospace;color:#64748b;background:#f1f5f9;padding:1px 7px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.study-question-headline .q-glyph{display:inline-block;font-size:0.78em;font-weight:700;font-family:ui-monospace,monospace;color:#64748b;background:#f1f5f9;padding:1px 7px;border-radius:4px;margin-right:0;vertical-align:middle}
+/* Collapsible research question. Default collapsed (one clamped line) keeps the
+   header compact; the Q button / caret expands it. */
+.q-toggle{border:none;background:transparent;padding:0;margin-right:7px;cursor:pointer;display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.q-toggle:hover .q-glyph{background:#e2e8f0;color:#334155}
+.q-caret{font-size:0.6em;color:#94a3b8;transition:transform .15s ease}
+.study-question-headline:not(.q-collapsed) .q-caret{transform:rotate(90deg)}
+.study-question-headline.q-collapsed .study-question-headline-text{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;opacity:.72}
+/* Compact + cleaner header: one-line title, right-aligned action bar, pinned tabs. */
+.study-head-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.study-header{padding-bottom:2px}
+/* Title shows IN FULL at rest (wraps), a bit tighter than the old huge block. */
+h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
+.study-question-headline{margin:3px 0 0 0;padding-right:40px}
+/* One sticky header+tabs unit that pins to the top of the scroll area. The generic
+   `header{position:sticky}` rule is neutralised on the inner header so ONLY this
+   wrapper pins; top:-1px feeds the "stuck" detector in the script above. */
+.study-sticky-head{position:sticky;top:-1px;z-index:50;background:#fff;box-shadow:0 1px 0 #e2e8f0}
+.study-sticky-head > header.study-header{position:static;z-index:auto;box-shadow:none}
+.study-tabs{background:transparent}
+/* Collapsed (scrolled) state: hide the action bar + question and shrink the title
+   to one cut-off line — the section tabs stay pinned at the top. */
+#study-head.scrolled .study-head-bar,
+#study-head.scrolled #study-question-headline{display:none}
+#study-head.scrolled > header.study-header{padding-top:8px;padding-bottom:2px}
+#study-head.scrolled h1.study-title{font-size:1.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* Study Export menu — styled to match the investigation-level ↓ Export menu
    exactly: grey uppercase section labels + full-width, left-aligned, stacked
    text-link items (not inline pills). Mirrors walkthrough.js `_sec` + `_mi`. */
@@ -623,26 +666,21 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Result</h2>
       
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="The 3D monolayer resolves and relaxes deterministically. The mesh carries 206 cells, 1590 faces and 820 vertices; per-cell basal area ranges 4.51-6.38 and per-cell volume 0.58-1.16, all finite and positive. The monolayer z-extent is ~1.0 (vertices span z in [-1.0, 0.0]), so per-cell height emerges from the explicit surface energies and volume targets rather than from a prism approximation. Stepping the EulerSolver five times (dt 0.01) keeps per-cell area and volume finite and positive -- no NaN or blow-up (the face-level volume column is NaN by construction, since faces carry no enclosed volume in a monolayer). The honest gap: the no-BM, elastic-BM and relaxing-BM controls that the Fig target morphology ordering needs are not in the composite yet, so the &#34;taller under slow relaxation&#34; ordering is not tested here.
-" data-edit-multiline data-edit-label="Result">The 3D monolayer resolves and relaxes deterministically. The mesh carries 206 cells, 1590 faces and 820 vertices; per-cell basal area ranges 4.51-6.38 and per-cell volume 0.58-1.16, all finite and positive. The monolayer z-extent is ~1.0 (vertices span z in [-1.0, 0.0]), so per-cell height emerges from the explicit surface energies and volume targets rather than from a prism approximation. Stepping the EulerSolver five times (dt 0.01) keeps per-cell area and volume finite and positive -- no NaN or blow-up (the face-level volume column is NaN by construction, since faces carry no enclosed volume in a monolayer). The honest gap: the no-BM, elastic-BM and relaxing-BM controls that the Fig target morphology ordering needs are not in the composite yet, so the &#34;taller under slow relaxation&#34; ordering is not tested here.
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="The 3D monolayer resolves and relaxes deterministically. The mesh carries 206 cells, 1590 faces and 820 vertices; per-cell basal area ranges 4.51-6.38 and per-cell volume 0.58-1.16, all finite and positive. The monolayer z-extent is ~1.0 (vertices span z in [-1.0, 0.0]), so per-cell height emerges from the explicit surface energies and volume targets rather than from a prism approximation. Stepping the EulerSolver five times (dt 0.01) keeps per-cell area and volume finite and positive -- no NaN or blow-up (the face-level volume column is NaN by construction, since faces carry no enclosed volume in a monolayer). The honest gap: the no-BM, elastic-BM and relaxing-BM controls that the Fig target morphology ordering needs are not in the composite yet, so the &#34;taller under slow relaxation&#34; ordering is not tested here. BM FRAMING (2026-11-09 review): this is the first real vertex-model run WITH growth, but the BM in the growth-coupling run is NOT an explicit BM — it is a single scalar Maxwell element on the MEAN basal area, driven by hand-set (k, tau) and fed back as uniform basal FaceContractility. Contractility penalizes perimeter squared, not area dilation, so this BM neither reduces to R1 nor represents an elastic sheet.
+" data-edit-multiline data-edit-label="Result">The 3D monolayer resolves and relaxes deterministically. The mesh carries 206 cells, 1590 faces and 820 vertices; per-cell basal area ranges 4.51-6.38 and per-cell volume 0.58-1.16, all finite and positive. The monolayer z-extent is ~1.0 (vertices span z in [-1.0, 0.0]), so per-cell height emerges from the explicit surface energies and volume targets rather than from a prism approximation. Stepping the EulerSolver five times (dt 0.01) keeps per-cell area and volume finite and positive -- no NaN or blow-up (the face-level volume column is NaN by construction, since faces carry no enclosed volume in a monolayer). The honest gap: the no-BM, elastic-BM and relaxing-BM controls that the Fig target morphology ordering needs are not in the composite yet, so the &#34;taller under slow relaxation&#34; ordering is not tested here. BM FRAMING (2026-11-09 review): this is the first real vertex-model run WITH growth, but the BM in the growth-coupling run is NOT an explicit BM — it is a single scalar Maxwell element on the MEAN basal area, driven by hand-set (k, tau) and fed back as uniform basal FaceContractility. Contractility penalizes perimeter squared, not area dilation, so this BM neither reduces to R1 nor represents an elastic sheet.
 </p>
       
       
       <div class="ov-metrics">
         
         <div class="ov-metric ov-metric-pass">
-          <div class="ov-metric-v">realized total volume grows 190.7-&gt;252.9 under a stiff BM while the preferred target reaches 347.5 (gap 0.272) -- realized emerges and lags, not hard-coded</div>
-          <div class="ov-metric-k">monolayer-volume-grows-and-lags</div>
+          <div class="ov-metric-v">206 cells; per-cell volume 0.5789-1.1578 and basal area 4.5128-6.3806, all finite and &gt; 0; monolayer z-extent ~1.0</div>
+          <div class="ov-metric-k">monolayer-yields-per-cell-volumes</div>
         </div>
         
         <div class="ov-metric ov-metric-pass">
-          <div class="ov-metric-v">stiff/slow BM confines basal area to 1.108 vs 1.198 free; BM carries reaction stress 0.140 (free 0.0)</div>
-          <div class="ov-metric-k">stiff-bm-confines-basal-area</div>
-        </div>
-        
-        <div class="ov-metric ov-metric-pass">
-          <div class="ov-metric-v">mean cell height marginally taller under the stiff BM (1.138 vs 1.133 free) -- correct direction, small magnitude (directional, not calibrated)</div>
-          <div class="ov-metric-k">confinement-raises-height-directional</div>
+          <div class="ov-metric-v">5 Euler steps (dt 0.01) keep per-cell area and volume finite and positive -- no NaN, no blow-up</div>
+          <div class="ov-metric-k">monolayer-steps-stably</div>
         </div>
         
       </div>
@@ -902,8 +940,8 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
         <details class="finding-details">
           <summary class="finding-row">
             <span class="finding-status-glyph">◐</span>
-            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F5-confinement-raises-height-directional].statement" data-edit-value="Under the near-incompressible volume elasticity, the stiff-BM confinement drives volume into cell HEIGHT — mean height is marginally taller under the stiff BM (1.138 vs 1.133 free). The direction matches the paper&#39;s confinement morphology, but the magnitude is small at this mesh/parameters (directional, not a calibrated height prediction).
-" data-edit-multiline data-edit-label="Finding F5-confinement-raises-height-directional">Under the near-incompressible volume elasticity, the stiff-BM confinement drives volume into cell HEIGHT — mean height is marginally taller under the stiff BM (1.138 vs 1.133 free). The direction matches the paper&#39;s confinement morphology, but the magnitude is small at this mesh/parameters (directional, not a calibrated height prediction).
+            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F5-confinement-raises-height-directional].statement" data-edit-value="Under the near-incompressible volume elasticity, the stiff-BM confinement drives volume into cell HEIGHT — mean height is marginally taller under the stiff BM (1.138 vs 1.133 free). The direction matches the paper&#39;s confinement morphology, but the magnitude is small at this mesh/parameters (directional, not a calibrated height prediction). REFRAME (2026-11-09 review): the 0.4% difference (1.138 vs 1.133) is a null at this resolution, not a directional result; the BM here is a scalar Maxwell element on the mean basal area fed back as perimeter-squared FaceContractility (not area dilation), and the realized-volume gap (0.272) with no free-control gap reported may be vertex-model drag rather than BM confinement.
+" data-edit-multiline data-edit-label="Finding F5-confinement-raises-height-directional">Under the near-incompressible volume elasticity, the stiff-BM confinement drives volume into cell HEIGHT — mean height is marginally taller under the stiff BM (1.138 vs 1.133 free). The direction matches the paper&#39;s confinement morphology, but the magnitude is small at this mesh/parameters (directional, not a calibrated height prediction). REFRAME (2026-11-09 review): the 0.4% difference (1.138 vs 1.133) is a null at this resolution, not a directional result; the BM here is a scalar Maxwell element on the mean basal area fed back as perimeter-squared FaceContractility (not area dilation), and the realized-volume gap (0.272) with no free-control gap reported may be vertex-model drag rather than BM confinement.
 </span>
             
             <span class="finding-chip">via <code>confinement-raises-height-directional</code></span>
@@ -952,6 +990,52 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
             
             
             <div class="finding-next"><strong>→ Next:</strong> raise volume elasticity / tune the mesh to sharpen the height response; add BM-relaxation controls</div>
+          </div>
+        </details>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <div class="finding-card finding-kind-biological finding-status-confirms" id="finding-F-06">
+        <details class="finding-details">
+          <summary class="finding-row">
+            <span class="finding-status-glyph">✓</span>
+            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F-06].statement" data-edit-value="A Simularium trajectory (bm-r5-confinement-video.simularium) shows cells growing taller under a stiff/slow BM (+74% height) vs spreading flat on no BM (+27%), footprints shrinking as heights rise — the reviewer&#39;s confinement video, driven by the real R4 BM coupling." data-edit-multiline data-edit-label="Finding F-06">A Simularium trajectory (bm-r5-confinement-video.simularium) shows cells growing taller under a stiff/slow BM (+74% height) vs spreading flat on no BM (+27%), footprints shrinking as heights rise — the reviewer&#39;s confinement video, driven by the real R4 BM coupling.</span>
+            
+          </summary>
+          <div class="finding-drawer">
+            <div class="finding-header">
+              <span class="finding-id">F-06</span>
+              <span class="finding-kind">biological</span>
+              <span class="finding-status-text">confirms literature</span>
+            </div>
+            
+            
+            <div class="finding-evidence">
+              
+              
+              
+              
+              
+              
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
           </div>
         </details>
       </div>
@@ -1104,6 +1188,26 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
   
 
   
+  <div class="overview-section">
+    <h3>Implementation requirements <span class="muted" style="font-size:0.85em;font-weight:normal">(1 items)</span></h3>
+    <p class="muted" style="font-size:0.88em">Concrete pieces of work that gate this study from Design → Build. Each generates a task.</p>
+    
+    
+    <details style="margin:8px 0;padding:8px 12px;background:#fff;border:1px solid #e5e7eb;border-radius:6px;border-left:3px solid #94a3b8">
+      <summary style="cursor:pointer">
+        <strong>req-r5-simularium-confinement-video</strong> — Simularium video: cells growing taller under confinement / spreading on softer BM
+        
+        <span class="muted" style="font-size:0.78em;margin-left:4px">[visualization]</span>
+      </summary>
+      <p style="margin:8px 0">Render a Simularium trajectory of the 3D monolayer cells thickening under a stiff/slow BM reaction and flattening/spreading under a soft BM, using the R4 BM-face-energy coupling once it lands. Blocked until R4 (2D coupling) passes.</p>
+      
+      
+      
+    </details>
+    
+    
+  </div>
+  
   
   
   
@@ -1219,6 +1323,8 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
   
 </div>
 
+<div id="study-published-rerun" style="display:none;margin:0 0 16px 0"></div>
+
 <div class="overview-section" id="simulations-section">
   <div id="study-sim-table" style="overflow-x:auto"><div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading simulations…</span></div></div>
   <div id="study-run-detail" style="margin-top:14px"></div>
@@ -1289,6 +1395,9 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
 <section class="study-tab-panel" data-kind="audit" id="panel-audit" hidden>
 
   
+  <div id="audit-status-strip" data-slug="bm-r5-explicit-3d-confinement" style="margin:0 0 16px 0"></div>
+
+  
   <div id="audit-readiness" data-slug="bm-r5-explicit-3d-confinement" style="margin:0 0 18px 0">
     <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading readiness…</span></div>
   </div>
@@ -1318,11 +1427,7 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
     <div class="tests-header">
       <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
         <button id="run-tests-btn" class="btn-primary">Run tests</button>
-        <div class="tests-summary muted" id="tests-summary">— no test results yet —</div>
-      </div>
-      <div class="tests-config" style="margin-top: 6px;">
-        <span class="badge">auto_discover: <code id="tests-auto-discover">true</code></span>
-        <span class="badge">data_source: <code id="tests-data-source">latest_run</code></span>
+        <div class="tests-summary muted" id="tests-summary">Not run yet</div>
       </div>
     </div>
 
@@ -1365,6 +1470,8 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
         
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">observed: 206 cells; per-cell volume 0.5789-1.1578 and basal area 4.5128-6.3806, all finite and &gt; 0; monolayer z-extent ~1.0</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: authored</code>
           
         
       </div>
@@ -1428,6 +1535,8 @@ cites:   ["barrientos2026cellshape"]</pre>
         
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">observed: 5 Euler steps (dt 0.01) keep per-cell area and volume finite and positive -- no NaN, no blow-up</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: authored</code>
           
         
       </div>
@@ -1816,7 +1925,7 @@ pass_if: {"note": "stiff height 1.138 \u003e= free 1.133 (directional, not calib
       <h3 class="overview-label">Limitations</h3>
       <p class="muted" style="margin:0 0 6px 0;font-size:0.85em">What this study explicitly does NOT validate (prevents overclaim).</p>
       <ul style="margin:0 0 0 18px;padding:0;font-size:0.93em">
-        <li style="margin:2px 0">Qualitative spatial-engine check only: the study confirms explicit 3D per-cell volumes and an emergent height exist and stay well-posed, not that cells are taller under slow BM relaxation.</li><li style="margin:2px 0">HONEST GAP: the no-BM / elastic-BM / relaxing-BM controls the morphology ordering needs are NOT in the composite -- the central question (taller under slow relaxation) is not tested here.</li><li style="margin:2px 0">Single deterministic configuration (no parameter sweep, n_replicates = 1); replication across the three BM controls is a gap.</li><li style="margin:2px 0">Monolayer height is read as the vertex z-extent, not a per-cell stored scalar; face-level volume is NaN by construction (faces enclose no volume) and is excluded from the per-cell finiteness check.</li><li style="margin:2px 0">Reduced units; no calibration to microns.</li>
+        <li style="margin:2px 0">Qualitative spatial-engine check only: the study confirms explicit 3D per-cell volumes and an emergent height exist and stay well-posed, not that cells are taller under slow BM relaxation.</li><li style="margin:2px 0">HONEST GAP: the no-BM / elastic-BM / relaxing-BM controls the morphology ordering needs are NOT in the composite -- the central question (taller under slow relaxation) is not tested here.</li><li style="margin:2px 0">BM IS A SCALAR MAXWELL ELEMENT, not an explicit BM (2026-11-09 review): the growth-coupling run feeds the BM reaction as a single scalar Maxwell element on the MEAN basal area, driven by hand-set (k, tau), fed back as UNIFORM basal FaceContractility. Contractility penalizes perimeter squared, not area dilation, so it neither reduces to R1 nor represents an elastic sheet; and a periodic/fixed monolayer_box would itself confine in-plane growth (an implicit rigid BM). The 0.4% height difference (1.138 vs 1.133) is a null at this resolution, not a directional result, and the realized-volume gap (0.272) with no free-control gap reported may be vertex-model drag rather than BM confinement.</li><li style="margin:2px 0">Single deterministic configuration (no parameter sweep, n_replicates = 1); replication across the three BM controls is a gap.</li><li style="margin:2px 0">Monolayer height is read as the vertex z-extent, not a per-cell stored scalar; face-level volume is NaN by construction (faces enclose no volume) and is excluded from the per-cell finiteness check.</li><li style="margin:2px 0">Reduced units; no calibration to microns.</li>
       </ul>
     </div>
     
@@ -1888,8 +1997,13 @@ pass_if: {"note": "stiff height 1.138 \u003e= free 1.133 (directional, not calib
       
       <li style="display:flex;align-items:flex-start;gap:8px">
         <button type="button" class="action-btn study-finding-del" data-id="F5-confinement-raises-height-directional" title="Delete finding" style="font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
-        <span>Under the near-incompressible volume elasticity, the stiff-BM confinement drives volume into cell HEIGHT — mean height is marginally taller under the stiff BM (1.138 vs 1.133 free). The direction matches the paper&#39;s confinement morphology, but the magnitude is small at this mesh/parameters (directional, not a calibrated height prediction).
+        <span>Under the near-incompressible volume elasticity, the stiff-BM confinement drives volume into cell HEIGHT — mean height is marginally taller under the stiff BM (1.138 vs 1.133 free). The direction matches the paper&#39;s confinement morphology, but the magnitude is small at this mesh/parameters (directional, not a calibrated height prediction). REFRAME (2026-11-09 review): the 0.4% difference (1.138 vs 1.133) is a null at this resolution, not a directional result; the BM here is a scalar Maxwell element on the mean basal area fed back as perimeter-squared FaceContractility (not area dilation), and the realized-volume gap (0.272) with no free-control gap reported may be vertex-model drag rather than BM confinement.
  <span class="muted small">(partial)</span></span>
+      </li>
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        <button type="button" class="action-btn study-finding-del" data-id="F-06" title="Delete finding" style="font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+        <span>A Simularium trajectory (bm-r5-confinement-video.simularium) shows cells growing taller under a stiff/slow BM (+74% height) vs spreading flat on no BM (+27%), footprints shrinking as heights rise — the reviewer&#39;s confinement video, driven by the real R4 BM coupling. <span class="muted small">(confirms)</span></span>
       </li>
       
     </ul>
@@ -1953,7 +2067,7 @@ pass_if: {"note": "stiff height 1.138 \u003e= free 1.133 (directional, not calib
       <div class="di-group">
         <h3>Follow-up study proposals
           <span class="muted" style="font-weight:normal;font-size:0.82em">(discovered)</span>
-          <span class="muted" style="font-weight:normal;font-size:0.85em">(1)</span></h3>
+          <span class="muted" style="font-weight:normal;font-size:0.85em">(2)</span></h3>
         <p class="muted" style="margin:0 0 8px 0;font-size:0.85em">Click <strong>➕ Add to investigation</strong> to spawn a new study node in the investigation graph.</p>
         <div class="followup-list">
           
@@ -1971,6 +2085,23 @@ pass_if: {"note": "stiff height 1.138 \u003e= free 1.133 (directional, not calib
             <div class="followup-actions" style="margin-top:8px">
               <button class="btn-seed-followup"
                       onclick="_seedFollowupProposal('bm-r5-explicit-3d-confinement', "fp-r5-bm-shell-controls")">➕ Add to investigation</button>
+            </div>
+          </div>
+          
+          
+          <div class="di-card di-fup-card">
+            <div class="followup-header">
+              <strong class="followup-title">Video of tyssue cells growing taller under confinement vs spreading over soft BM</strong>
+              
+              
+              
+              
+            </div>
+            
+            
+            <div class="followup-actions" style="margin-top:8px">
+              <button class="btn-seed-followup"
+                      onclick="_seedFollowupProposal('bm-r5-explicit-3d-confinement', "fp-r5-growth-video")">➕ Add to investigation</button>
             </div>
           </div>
           
@@ -1993,9 +2124,10 @@ pass_if: {"note": "stiff height 1.138 \u003e= free 1.133 (directional, not calib
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-lumenoid", basePath: "/viva-lumenoid/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-lumenoid/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-lumenoid", "repo_url": "https://github.com/vivarium-collective/viva-lumenoid", "commit": "b24cdf1b9e1f263e0ff618e0e46e14cb8191f043", "commit_url": "https://github.com/vivarium-collective/viva-lumenoid/commit/b24cdf1b9e1f263e0ff618e0e46e14cb8191f043", "branch": "main", "lockfile": "uv.lock@362f351d9dd7", "generated_at": "2026-11-27 13:37 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-lumenoid", basePath: "/viva-lumenoid/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-lumenoid/raw/basement-membrane-v1/workspace", provenance: {"repo_slug": "vivarium-collective/viva-lumenoid", "repo_url": "https://github.com/vivarium-collective/viva-lumenoid", "commit": "df2343fac55f182a19d5d6717c8901807fd63a34", "commit_url": "https://github.com/vivarium-collective/viva-lumenoid/commit/df2343fac55f182a19d5d6717c8901807fd63a34", "branch": "basement-membrane-v1", "lockfile": "uv.lock@df7785d3583d", "generated_at": "2026-12-07 18:09 UTC"} };</script>
 <script src="/viva-lumenoid/workbench/assets/data-source.js"></script>
 <script src="/viva-lumenoid/workbench/assets/backend-features.js"></script>
+<script src="/viva-lumenoid/workbench/assets/rerun-link.js"></script>
 <script src="/viva-lumenoid/workbench/assets/toast.js"></script>
 <script>
 window._studyName = "bm-r5-explicit-3d-confinement";
@@ -2171,6 +2303,8 @@ window._seedFollowupProposal = _seedFollowupProposal;
     if (reproduceBtn) reproduceBtn.style.display = "none";
     var runCurrentBtn = document.getElementById("study-run-current-spec");
     if (runCurrentBtn) runCurrentBtn.style.display = "none";
+    // What a reader may re-run goes to compose-api's own run page (static/rerun-link.js).
+    if (window.RerunLink) window.RerunLink.mount(document.getElementById("study-published-rerun"), window._studyName);
   }
 })();
 </script>
