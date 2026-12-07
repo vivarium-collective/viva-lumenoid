@@ -14,12 +14,13 @@ lead: >
   cells get taller, and turnover relaxes it. This investigation reproduces that
   as live, composed feedback: a resolved LAMMPS collagen-IV network coupled,
   through process-bigraph stores, to a tyssue vertex model of a flat epithelial
-  monolayer. It replaces the study list of basement-membrane-v1.
+  monolayer. It is a proposed replacement for the study list of
+  basement-membrane-v1 (see decision D4).
 
 question: >
   In a composed model in which a resolved LAMMPS collagen-IV network and a tyssue
   vertex model of a flat epithelial monolayer exchange state only through
-  process-bigraph stores, does BM stiffness and turnover set cell height?
+  process-bigraph stores, do BM stiffness and turnover set cell height?
 
 hypothesis: >
   In a composed model, a stiffer or slower-turnover BM makes cells taller, and
@@ -69,8 +70,8 @@ executive:
       context: >
         The public site's read-only workbench (its front page) and the
         basement-membrane-v1 report are rebuilt from main whenever main publishes
-        (a push to main that touches the workspace, the simulator or the publish
-        scripts, or a manual run), so a version published from an investigation
+        (a push to main that touches the workspace, pyproject.toml or the
+        publish scripts and workflows, or a manual run), so a version published from an investigation
         branch is replaced; this happened to the reviewed basement-membrane-v1
         state on 22 and 27 November. The workbench snapshot shows one branch at
         a time, so a new investigation on its own branch avoids the collision on
@@ -95,10 +96,16 @@ executive:
 description: |
   ## Model design
 
-  Three separate processes (vertex model, growth, BM) plus a units Step,
-  connected only through stores. Which way information flows is set by
-  **wiring**, not by a setting inside a process, so "uncoupled", "one-way" and
-  "two-way" are three wirings of the same parts.
+  Three separate processes, connected only through stores: the vertex model
+  (tyssue EulerSolver on a flat monolayer of 3D cells; readout: true cell
+  height), the resolved BM (a pre-assembled, crosslinked LAMMPS collagen-IV
+  network; equibiaxial strain → stress), and a translator with units (two small
+  Steps: LJ units ↔ tissue units, and the per-face mapping). BM stress σ (LJ)
+  becomes a basal tension γ per face (BM → tissue: one-way and two-way, C2, C3);
+  basal face areas become a BM strain rate (tissue → BM: two-way only, C3).
+  Which way information flows is set by **wiring**, not by a setting inside a
+  process, so "uncoupled" (translator not wired), "one-way" and "two-way" are
+  three wirings of the same parts.
 
   What crosses the stores is a parameter (a per-face basal tension), not a
   force; the vertex model turns it into an energy term on each basal face. The
