@@ -1,0 +1,298 @@
+# bm-vertex-coupling-v1/investigation.yaml — schema v2
+# Planning scaffold. Content is taken from the plan prepared for the
+# compositional-modeling meeting of 7 December 2026. No studies have run;
+# every study below starts unevaluated.
+schema_version: 2
+name: bm-vertex-coupling-v1
+title: "Coupling the resolved basement membrane to the vertex model"
+created: '2026-12-07'
+status: planning
+
+lead: >
+  Barrientos et al. (Cell 2026) report that basement-membrane (BM) turnover
+  controls epithelial cell shape: growth stretches the BM, the BM resists, the
+  cells get taller, and turnover relaxes it. This investigation reproduces that
+  as live, composed feedback: a resolved LAMMPS collagen-IV network coupled,
+  through process-bigraph stores, to a tyssue vertex model of a flat epithelial
+  monolayer. It replaces the study list of basement-membrane-v1.
+
+question: >
+  In a composed model in which a resolved LAMMPS collagen-IV network and a tyssue
+  vertex model of a flat epithelial monolayer exchange state only through
+  process-bigraph stores, does BM stiffness and turnover set cell height?
+
+hypothesis: >
+  In a composed model, a stiffer or slower-turnover BM makes cells taller, and
+  faster turnover relieves the confinement. What would change our minds: if a
+  constant basal tension on the flat monolayer does not make cells taller at
+  constant volume (study C0), the coupling mechanism or the boundary conditions
+  need rethinking before any BM is attached.
+
+executive:
+  what_is_this: >
+    A plan to couple the resolved basement membrane to the vertex model in five
+    steps (C0–C4), each adding one thing and each with a test that can fail. It
+    contains no results and no verdicts.
+  verdict: >
+    Planning. No member study exists yet; the five planned studies and their
+    pass criteria are stated in the description below, before any run.
+  verdict_status: planning
+  verdict_detail: >
+    The resolved BM runs well on its own, and the flat monolayer's solver ports
+    can carry per-face values to and from another process. Nothing yet couples
+    the two through wiring. Driving the BM from a composite needs a fix first:
+    the stretch controller's outputs accumulate instead of holding.
+  decisions_needed:
+    - question: "D1 · What “2D” means"
+      context: >
+        On 12 and 26 October “2D” meant a flat monolayer of 3D polyhedral cells,
+        not a 2D cross-section with height reconstructed from volume. The current
+        R4 uses the cross-section.
+        **Proposal:** 2D = flat monolayer of 3D cells; retire the cross-section path.
+    - question: "D2 · How the BM acts on the cells"
+      context: >
+        Options: (a) a basal tension set per face from the BM stress, which the
+        vertex model treats as an energy γ·A on each basal face; (b) a per-face BM
+        energy (K/2)(A − A_rest)²/A_rest with relaxing rest area: the reduced BM;
+        (c) changing the preferred area; (d) an explicit force on vertices.
+        **Proposal:** (a) for C0–C3. It is the natural output of a
+        stress-producing BM, it passes a parameter rather than a force between
+        processes, and it is the same mechanism in every step, so C2 can be
+        checked against C0. Keep (b) as the reduced comparison.
+    - question: "D3 · Who builds what, and how code is reviewed"
+      context: >
+        Each study needs an owner. Simulator changes land in viva-lumenoid-sim;
+        vertex-model changes may touch vivarium-tyssue.
+        **Proposal:** one owner per study; every simulator PR gets one reviewer
+        other than its author.
+    - question: "D4 · Name and home of the new investigation"
+      context: >
+        The public site's read-only workbench (its front page) and the
+        basement-membrane-v1 report are rebuilt from main whenever main publishes
+        (a push to main that touches the workspace, the simulator or the publish
+        scripts, or a manual run), so a version published from an investigation
+        branch is replaced; this happened to the reviewed basement-membrane-v1
+        state on 22 and 27 November. The workbench snapshot shows one branch at
+        a time, so a new investigation on its own branch avoids the collision on
+        its report page but not in the workbench. The basement-membrane-v1
+        branch also predates the move of the simulator into its own package.
+        **Proposal:** a new investigation (bm-vertex-coupling-v1) on its own
+        branch from main, with a draft investigation PR; close
+        basement-membrane-v1 as its precursor; and agree with the maintainer how
+        branches are served on the public site (for example, each branch at its
+        own path).
+    - question: "Also open: the BM calibration target"
+      context: >
+        An elastic membrane with relaxation (E ≈ 6 Pa) vs effectively viscous on
+        growth timescales, as the lumenoid growth data suggest.
+    - question: "Also open: the monolayer's lateral boundary conditions"
+      context: Free edges vs confined.
+    - question: "Also open: where the BM energy term lives"
+      context: >
+        Whether the BM energy term belongs in viva-lumenoid-sim or
+        vivarium-tyssue, and on which tyssue branch.
+
+description: |
+  ## Model design
+
+  Three separate processes (vertex model, growth, BM) plus a units Step,
+  connected only through stores. Which way information flows is set by
+  **wiring**, not by a setting inside a process, so "uncoupled", "one-way" and
+  "two-way" are three wirings of the same parts.
+
+  What crosses the stores is a parameter (a per-face basal tension), not a
+  force; the vertex model turns it into an energy term on each basal face. The
+  BM supplies stress; the tissue supplies how fast its basal surface stretches.
+
+  ## The five planned studies
+
+  Each step adds one thing and has a test that can fail. C0 and C1 can run in
+  parallel; C4 runs alongside and is needed only for quantitative claims. Sizes
+  are estimates for one person who knows the code: S ≤ 2 days, M about 1–2
+  weeks, L more than 2 weeks. Code lands in viva-lumenoid-sim as reviewed
+  feature PRs; each study lands in this investigation. Owners: to agree (D3).
+
+  ### C0 · The tissue responds to a constant basal stress (S–M, no LAMMPS)
+
+  **Question.** Does a constant in-plane tension on the basal faces of a flat 3D
+  monolayer shrink the basal area and make cells taller at constant volume? This
+  is the "step 0" from the 12 October meeting.
+
+  **Model.** Flat monolayer (206 cells) with the solver's outputs wired, a time
+  step small enough that vertex moves are not clipped, and a short relaxation
+  first. A driver Step sets the same basal tension γ on every basal face. Height
+  is measured directly, as the apical–basal distance of each cell, not inferred
+  from volume over area.
+
+  **Passes if.**
+  - With γ = 0, height and basal area drift less than the step-to-step noise.
+  - γ > 0 shrinks the basal area and raises the height, with cell volume held
+    within a few percent.
+  - The response grows steadily over 3–4 values of γ.
+  - In the uniform case it matches R1's prism law for the same stiffness ratio.
+  - The effect is larger than 3× the spread across small mesh perturbations.
+  - Halving the time step does not change the answer.
+
+  **Depends on.** Decision D2 (coupling mechanism).
+
+  ### C1 · The resolved BM is ready for coupling (S–M, BM only)
+
+  **Question.** Driven from a composite at the exchange rate coupling needs, does
+  the LAMMPS network behave as it does standalone: crosslinked, with a
+  reproducible stress–strain curve and a known noise level?
+
+  **Work.**
+  - Stretch-controller outputs that hold their value instead of accumulating.
+  - Start coupled runs from a saved, pre-assembled network.
+  - An exchange interval long enough for crosslinking and stress averaging, or
+    retuned chemistry and averaging for coupled runs.
+  - Correct time accounting when a step is split into substeps.
+  - Support compression, or state that the BM only stretches.
+  - Report stress as mean ± spread with its sign convention (positive = tension).
+
+  **Passes if.**
+  - The composite reproduces the standalone stress–strain curve and modulus
+    (about 3 in LJ units) within the spread across seeds.
+  - Crosslinks stay present and steady through a held coupled-rate run.
+  - Different substep settings integrate the same BM time.
+
+  **Depends on.** Nothing; can start now.
+
+  ### C2 · One-way: the resolved BM drives the tissue (M, first real coupling)
+
+  **Question.** Does a BM held at higher strain carry more tension and, through
+  the C0 mechanism, make cells taller?
+
+  **Model.** C0's monolayer plus the pre-assembled LAMMPS BM (held at, or ramped
+  to, a set strain). A units Step converts BM stress to a tissue tension with an
+  explicit, named scale factor (pinned later in C4). A translator Step writes the
+  per-face basal tension. Uncoupled is the same composite without the translator.
+
+  **Passes if.**
+  - The uncoupled wiring reproduces C0's γ = 0 control exactly.
+  - One-way at mapped tension T gives the same response as C0 at γ = T, within
+    noise.
+  - Higher BM strain means higher BM stress and taller cells.
+  - The effect exceeds the spread across at least 3 BM seeds.
+  - The workbench's composite contract audit reports no unit mismatches on the
+    shared stores.
+
+  **Depends on.** C0 and C1.
+
+  ### C3 · Two-way, with growth and turnover (M–L, Barrientos Fig 1, live)
+
+  **Question.** When cells grow, they stretch the BM; the BM resists; do the
+  cells grow taller, and does faster turnover relax the BM and reduce height?
+
+  **Model.** C2 plus a Step that turns the rate of basal-area change into the
+  BM's strain rate, growth through preferred cell volume, and turnover through
+  the BM's crosslink-breaking rate.
+
+  **Passes if.**
+  - Halving the exchange interval changes final height by less than 5%.
+  - Two-way differs from one-way by more than the noise.
+  - A stiffer or slower-turnover BM gives taller cells; a higher breaking rate
+    gives less confinement.
+  - With the BM unwired, the result reduces to growth alone.
+
+  **Depends on.** C2 (and compression from C1 if the tissue can shrink).
+
+  ### C4 · Units and calibration (M, runs alongside)
+
+  **Question.** Can the named scale factor be replaced by a pinned reference BM
+  state and a time map, so coupled runs can be placed on R1's regime map?
+
+  **Work.**
+  - A hand-off record from the standalone BM: modulus and relaxation time with
+    uncertainty, density, slab thickness and unit conversions, passed into the
+    coupled configs.
+  - A time map anchored to collagen lifetime (about 20 h).
+  - Dimensionless ratios compared with the lumenoid growth-model fits
+    (β_B ≈ 0.4, τ_E·α ≈ 2–3, relaxation time within roughly 20–160 h),
+    calibrating on ratios rather than pascals.
+
+  **Passes if.**
+  - The units Step round-trips.
+  - Coupled runs land where R1 predicts.
+  - The BM rheology reproduces the measured wash-off decay and gets the sign of
+    the lumenoid data's collagen-rich-side thickness test right.
+
+  **Depends on.** C1 for clean stress values; not needed for the qualitative
+  result.
+
+  ## Later, once C3 passes
+
+  - **Closed lumenoid.** Needs a lumen-pressure term (the lumen currently
+    collapses about 46%) and the BM on the outer basal surface (today it sits on
+    the lumen lining).
+  - **Spatial BM stress field.** One periodic LAMMPS patch per basal face or face
+    class, each driven by its own face. A single network spanning the whole
+    tissue is not supported.
+  - **Division-based growth.** Needs the vivatyssue fork of tyssue for topology
+    changes.
+
+  ## Carried over from basement-membrane-v1, as inputs only
+
+  - **R1, the tissue-prism model** (`bm-r1-published-tissue-baseline`): the
+    uniform-tissue reference for C0 and C2, and the regime map for C4. Its
+    "doubling time" is really an e-folding time and should be relabelled.
+  - **R2, the BM reference state** (`bm-r2-collagen-network-rheology`), together
+    with its reproductions of Barrientos Fig 2C/C′/D/E: evidence that the network
+    is right, and the source of C4's hand-off record.
+  - **Code reused, not a study:** the per-face BM energy written for R4 (tension
+    clipped at zero, relaxing rest area) is the reduced counterpart to compare
+    against in C2/C3.
+
+  ## What changed from basement-membrane-v1, and why
+
+  | v1 study | In this plan | Why |
+  |---|---|---|
+  | V1 stage-1 modulus/remodelling, V3 junction bending rigidity, V4 junction bending, V5 porosity/bundling | Retired | BM characterisation that is not on the coupling path. The 9 November review asked for their removal, and the v1 branch already removed them. |
+  | V2 stress vs strain rate | Folded into C4 | Its role was calibration input; that role moves to C4's hand-off record. |
+  | R1 published tissue baseline (tissue prism) | Kept as input | The uniform-tissue reference for C0/C2 and the regime map for C4. |
+  | R2 collagen network rheology (Fig 2C/C′/D/E) | Kept as input | Validates the network; source of the BM reference state. |
+  | R3 network expansion supply (Fig 2C supply modes) | Retired as a study | A BM-only reproduction; cited as BM validation, not part of the coupling plan. |
+  | R4 coupled 2D epithelium | Replaced by C0 + C2 | Ran on a cross-section with height computed as volume over area, not the flat monolayer the group meant. Its BM-energy code is reused as the reduced comparison. |
+  | R5 explicit 3D confinement | Replaced by C2 + C3 | Right geometry, but the coupling ran in a plain function with one uniform contractility, not through wiring. |
+  | R6 perlecan growth perturbations (turnover → shape) | Replaced by C3 | Turnover becomes C3's breaking-rate arm, with the resolved BM instead of a reduced one. |
+  | E1 actomyosin cortex, E2 actin–adhesion–collagen | Deferred | The 9 November review deferred actin. E2's store-based wiring is the pattern C2 copies. |
+  | E3 closed lumenoid | Later | The lumen collapses without a pressure term and the BM sits on the lumen side; revisit after C3. |
+  | E4 feedback predictions (coupled lumenoid) | Replaced by C1–C3 | Both engines sit inside one process, and at its exchange rate the BM barely crosslinks, so the coupled signal is noise. |
+
+  v1's verdicts came from hand-written run records rather than recorded runs.
+  This investigation starts with none and earns each one from a recorded run.
+
+  ## Risks
+
+  - **The resolved BM under coupling.** Until C1 passes, any coupled LAMMPS
+    result is suspect. C1 comes first for that reason.
+  - **No unit or time map yet.** Claims stay qualitative and ratio-based until
+    C4. The BM's stress scale and the growth model's fitted BM drag are far
+    apart, and neither side has a pinned scale in pascals.
+  - **Update timing.** A value sent to the solver first affects the mechanics two
+    solver updates later, and updates sent in the same step apply in random
+    order. This is fine for slow coupling; if C3's convergence test is sensitive,
+    wrap the solver in its own process so values apply before each step.
+  - **Monolayer mechanics.** On a free-edged patch, basal tension may cause
+    doming or edge effects rather than uniform thickening. State the boundary
+    conditions and measure height away from the edges.
+  - **Engine branches.** The lumenoid uses vivarium-tyssue's
+    feat/tyssue-rust-backend, now well behind master; division needs the
+    vivatyssue fork.
+
+inputs:
+  datasets: []
+  references:
+    - barrientos2026cellshape       # Basement membrane turnover controls cell shape (Cell 2026)
+  expert_docs: []
+
+# Member studies are added as each of C0–C4 gets a registered composite (the
+# workspace lint requires member studies to resolve to real composites).
+studies: []
+expert_docs: []
+# Each acceptance criterion must name a member study and one of its
+# expected_behavior names (investigation.schema.json), so none can be recorded
+# until C0–C4 exist. Their pass criteria are pre-stated in `description` above,
+# before any run, and move here (and into each study's preregistered block) as
+# the studies are created.
+acceptance_criteria: []
