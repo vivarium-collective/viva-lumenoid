@@ -29,7 +29,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.4"]
+# Dev pulls in the full investigation stack (the [workspace] extra) so the
+# template-generated CI, which installs `.[dev]`, exercises the framework-backed
+# studies. The DEFAULT install (`pip install viva-lumenoid`) stays framework-free.
+dev = ["pytest>=7.4", "viva-lumenoid[workspace]"]
 # Genuine engines wrapped by the collagen/actomyosin + Tyssue composites, imported
 # lazily so the core installs without them. viva-lammps = LAMMPSProcess wrapper;
 # viva-smoldyn held for surface binders; `lammps` is the LAMMPS python lib itself.
