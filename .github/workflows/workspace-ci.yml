@@ -99,7 +99,7 @@ jobs:
             # which ships that reporting subpackage. (Previously this step force-
             # reinstalled the old 0.25.0 rev to pair with a <0.3 DE floor; both the
             # floor and that pin moved to 0.3.x in lockstep, so no override is needed.)
-            uv pip install -e ".[dev]"
+            uv pip install -e ".[workspace,dev]"
           else
             echo "No root pyproject.toml/setup.py found — installing dev tooling only."
             uv pip install pytest

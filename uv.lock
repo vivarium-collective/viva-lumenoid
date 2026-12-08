@@ -1196,48 +1196,6 @@ wheels = [
 ]
 
 [[package]]
-name = "lumenoid"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "jinja2" },
-    { name = "jsonschema", extra = ["format-nongpl"] },
-    { name = "pypdf" },
-    { name = "pyyaml" },
-    { name = "viva-discovery-engine" },
-    { name = "viva-lumenoid-sim" },
-    { name = "vivarium-workbench" },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "jsonschema", extra = ["format-nongpl"] },
-    { name = "pytest" },
-]
-engines = [
-    { name = "viva-lumenoid-sim", extra = ["engines"] },
-]
-tyssue-serve = [
-    { name = "viva-lumenoid-sim", extra = ["tyssue-serve"] },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "jinja2", specifier = ">=3.1" },
-    { name = "jsonschema", extras = ["format-nongpl"], specifier = ">=4.21" },
-    { name = "jsonschema", extras = ["format-nongpl"], marker = "extra == 'dev'", specifier = ">=4.21" },
-    { name = "pypdf", specifier = ">=4.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.4" },
-    { name = "pyyaml", specifier = ">=6.0" },
-    { name = "viva-discovery-engine", specifier = ">=0.3,<0.4" },
-    { name = "viva-lumenoid-sim", git = "https://github.com/vivarium-collective/viva-lumenoid-sim.git?tag=0.1.0" },
-    { name = "viva-lumenoid-sim", extras = ["engines"], marker = "extra == 'engines'", git = "https://github.com/vivarium-collective/viva-lumenoid-sim.git?tag=0.1.0" },
-    { name = "viva-lumenoid-sim", extras = ["tyssue-serve"], marker = "extra == 'tyssue-serve'", git = "https://github.com/vivarium-collective/viva-lumenoid-sim.git?tag=0.1.0" },
-    { name = "vivarium-workbench", git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main" },
-]
-provides-extras = ["dev", "engines", "tyssue-serve"]
-
-[[package]]
 name = "markdown-it-py"
 version = "4.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3590,9 +3548,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "viva-lumenoid-sim"
-version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-lumenoid-sim.git?tag=0.1.0#c606b2fda3d7fcc6edea9c6244c368b99dc69ab4" }
+name = "viva-lumenoid"
+version = "0.2.0"
+source = { editable = "." }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "bigraph-viz" },
@@ -3607,6 +3565,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+dev = [
+    { name = "pytest" },
+]
 engines = [
     { name = "lammps" },
     { name = "viva-lammps" },
@@ -3618,6 +3579,41 @@ tyssue-serve = [
     { name = "tables" },
     { name = "tyssue" },
 ]
+workspace = [
+    { name = "jinja2" },
+    { name = "jsonschema", extra = ["format-nongpl"] },
+    { name = "pypdf" },
+    { name = "pyyaml" },
+    { name = "viva-discovery-engine" },
+    { name = "vivarium-workbench" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "bigraph-schema" },
+    { name = "bigraph-viz", specifier = ">=2.0.3" },
+    { name = "jinja2", marker = "extra == 'workspace'", specifier = ">=3.1" },
+    { name = "jsonschema", extras = ["format-nongpl"], marker = "extra == 'workspace'", specifier = ">=4.21" },
+    { name = "lammps", marker = "extra == 'engines'" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "plotly" },
+    { name = "process-bigraph" },
+    { name = "pypdf", marker = "extra == 'workspace'", specifier = ">=4.0" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.4" },
+    { name = "pyyaml", marker = "extra == 'workspace'", specifier = ">=6.0" },
+    { name = "quantities", marker = "extra == 'tyssue-serve'" },
+    { name = "scikit-image", marker = "extra == 'tyssue-serve'" },
+    { name = "scipy" },
+    { name = "simulariumio" },
+    { name = "tables", marker = "extra == 'tyssue-serve'" },
+    { name = "tyssue", marker = "extra == 'tyssue-serve'", specifier = ">=1.0" },
+    { name = "viva-discovery-engine", marker = "extra == 'workspace'", specifier = ">=0.3,<0.4" },
+    { name = "viva-lammps", marker = "extra == 'engines'", git = "https://github.com/vivarium-collective/viva-lammps.git?branch=main" },
+    { name = "viva-smoldyn", marker = "extra == 'engines'", git = "https://github.com/vivarium-collective/viva-smoldyn.git?branch=main" },
+    { name = "vivarium-workbench", marker = "extra == 'workspace'", git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main" },
+]
+provides-extras = ["dev", "engines", "tyssue-serve", "workspace"]
 
 [[package]]
 name = "viva-simularium"
