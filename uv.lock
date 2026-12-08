@@ -3566,7 +3566,13 @@ dependencies = [
 
 [package.optional-dependencies]
 dev = [
+    { name = "jinja2" },
+    { name = "jsonschema", extra = ["format-nongpl"] },
+    { name = "pypdf" },
     { name = "pytest" },
+    { name = "pyyaml" },
+    { name = "viva-discovery-engine" },
+    { name = "vivarium-workbench" },
 ]
 engines = [
     { name = "lammps" },
@@ -3610,6 +3616,7 @@ requires-dist = [
     { name = "tyssue", marker = "extra == 'tyssue-serve'", specifier = ">=1.0" },
     { name = "viva-discovery-engine", marker = "extra == 'workspace'", specifier = ">=0.3,<0.4" },
     { name = "viva-lammps", marker = "extra == 'engines'", git = "https://github.com/vivarium-collective/viva-lammps.git?branch=main" },
+    { name = "viva-lumenoid", extras = ["workspace"], marker = "extra == 'dev'" },
     { name = "viva-smoldyn", marker = "extra == 'engines'", git = "https://github.com/vivarium-collective/viva-smoldyn.git?branch=main" },
     { name = "vivarium-workbench", marker = "extra == 'workspace'", git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main" },
 ]
