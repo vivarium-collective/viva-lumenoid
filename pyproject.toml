@@ -1,17 +1,49 @@
 [project]
-name = "lumenoid"
-version = "0.1.0"
-description = "viva-lumenoid investigation workspace — collagen IV basement-membrane studies. The simulator lives in viva-lumenoid-sim, pinned per study for reproducibility."
+name = "viva-lumenoid"
+version = "0.2.0"
+description = "viva-lumenoid — collagen IV basement-membrane research program: a coarse-grained mechanics + Tyssue vertex-coupling simulator (installs as the viva_lumenoid package) AND the investigation workspace of studies built on it. The simulator core installs framework-free; the workspace tooling lives behind the [workspace] extra."
+readme = "README.md"
+license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
+authors = [{ name = "Eran Agmon", email = "agmon.eran@gmail.com" }]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+# Compute-only core. `import viva_lumenoid` pulls ONLY these — no vivarium-workbench,
+# viva-discovery-engine, or viva-superpowers. composite_generator + Visualization are
+# imported from process_bigraph directly. The genuine engines (LAMMPS, Smoldyn,
+# Tyssue) are imported LAZILY and live in the [engines]/[tyssue-serve] extras.
 dependencies = [
-    # The simulator: processes, composites, visualizations. Pinned by git tag
-    # (see [tool.uv.sources]) so every study runs against this exact version;
-    # each study.yaml also records the pin under `simulator:`. Brings the compute
-    # core (process-bigraph, numpy, scipy, plotly, matplotlib, simulariumio)
-    # transitively.
-    "viva-lumenoid-sim",
-    # Study framework + report tooling used by the WORKSPACE (serve/publish the
-    # dashboard, discovery-engine grading, the 3 workspace/scripts run drivers).
+    "process-bigraph",
+    "bigraph-schema",
+    "bigraph-viz>=2.0.3",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "plotly",
+    "simulariumio",
+]
+
+[project.optional-dependencies]
+# Dev pulls in the full investigation stack (the [workspace] extra) so the
+# template-generated CI, which installs `.[dev]`, exercises the framework-backed
+# studies. The DEFAULT install (`pip install viva-lumenoid`) stays framework-free.
+dev = ["pytest>=7.4", "viva-lumenoid[workspace]"]
+# Genuine engines wrapped by the collagen/actomyosin + Tyssue composites, imported
+# lazily so the core installs without them. viva-lammps = LAMMPSProcess wrapper;
+# viva-smoldyn held for surface binders; `lammps` is the LAMMPS python lib itself.
+engines = ["viva-lammps", "viva-smoldyn", "lammps"]
+# Runtime libs the vivarium-tyssue engine needs to RUN the Tyssue composites (R4/R5/E3).
+tyssue-serve = ["tyssue>=1.0", "scikit-image", "tables", "quantities"]
+# The investigation workspace: workbench dashboards + discovery-engine grading +
+# the report/run tooling the workspace/scripts use. NOT imported by the sim core —
+# install this extra to serve/publish the dashboard, grade studies, and run the
+# investigation drivers.
+workspace = [
     "vivarium-workbench",
     "viva-discovery-engine>=0.3,<0.4",
     "pyyaml>=6.0",
@@ -20,63 +52,29 @@ dependencies = [
     "pypdf>=4.0",
 ]
 
-[project.optional-dependencies]
-dev = ["pytest>=7.4", "jsonschema[format-nongpl]>=4.21"]
-# The two wrapped simulators this workspace builds on. `viva-lammps` is the
-# distribution name of viva-lammps (LAMMPSProcess); `viva-smoldyn` is held for
-# stage 3 (surface binders / flexible fibers). NOTE: both still declare a git
-# dep on `pbg-superpowers`, which now publishes as `viva-superpowers` — the name
-# mismatch makes a plain resolve fail, so for local dev install them editable
-# with `--no-deps` from the sibling checkouts:
-#     uv pip install --no-deps -e ../viva-lammps -e ../viva-smoldyn
-# LAMMPS itself must be provided by the environment (the PyPI `lammps` wheel is
-# MPICH-linked; on macOS point it at homebrew's MPI-free liblammps_serial).
-engines = ["viva-lumenoid-sim[engines]"]
-# Runtime libraries the vivarium-tyssue engine needs to actually RUN the Tyssue
-# composites (R4/R5/E3): tyssue itself + its hdf5 (tables), image (scikit-image)
-# and units (quantities) deps. The engine is installed editable --no-deps (see the
-# note above + README), so these are declared here and locked so the SERVING venv
-# is reproducible: `uv pip install .[tyssue-serve]`. The numpy-2.x 2D-cross shim
-# that tyssue's 2D geometry needs lives in viva_lumenoid.tyssue_coupling (applied
-# automatically when a Tyssue composite builds).
-tyssue-serve = ["viva-lumenoid-sim[tyssue-serve]"]
-
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-# Allow ecosystem git-direct-reference deps (viva-superpowers / vivarium-workbench
-# @ git+https://…) that workspaces commonly add — hatchling rejects them otherwise.
+# Allow git-direct-reference deps (the engines / workbench @ git+https://…).
 [tool.hatch.metadata]
 allow-direct-references = true
 
-# Metadata-only wheel: the simulator package (viva_lumenoid) now lives in its own
-# distribution (viva-lumenoid-sim). This repo is the investigation workspace and
-# ships no importable package of its own.
 [tool.hatch.build.targets.wheel]
-bypass-selection = true
-
-[tool.uv]
-# Transitive consumers (e.g. viva-simularium) conservatively cap
-# viva-discovery-engine low. Force the 0.3.x line across the whole graph so it
-# matches viva-superpowers @ main (which requires >=0.3,<0.4 and imports the
-# discovery_engine.reporting subpackage); without this the resolver drops back to
-# 0.2.x and build_core fails to import at publish time. Localized to this resolve.
-override-dependencies = ["viva-discovery-engine>=0.3,<0.4"]
+packages = ["viva_lumenoid"]
 
 [tool.uv.sources]
-# The simulator, pinned by git tag for reproducibility.
-viva-lumenoid-sim = { git = "https://github.com/vivarium-collective/viva-lumenoid-sim.git", tag = "0.1.0" }
-# These remain declared here so the [engines] extra (viva-lumenoid-sim[engines])
-# resolves — uv [tool.uv.sources] are top-level-only and do not propagate from the
-# sim's own pyproject through a git dependency.
-vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git", branch = "main" }
-# viva-discovery-engine resolves from PyPI (>=0.3,<0.4 -> 0.3.1), which ships the
-# discovery_engine.reporting subpackage. viva-superpowers tracks main again: its
-# __init__ imports `discovery_engine.reporting.test_contract`, now satisfied by the
-# 0.3.x floor above. (It was temporarily pinned to rev 88faa72 / 0.25.0 while the
-# floor sat at 0.2.x; moving both in lockstep is the documented upgrade path.)
-viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main" }
 viva-lammps = { git = "https://github.com/vivarium-collective/viva-lammps.git", branch = "main" }
 viva-smoldyn = { git = "https://github.com/vivarium-collective/viva-smoldyn.git", branch = "main" }
+# For the [workspace] extra only (uv [tool.uv.sources] are top-level-only and do not
+# propagate transitively through a git dependency):
+vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git", branch = "main" }
+# viva-superpowers + viva-simularium resolve transitively under [workspace]; pin them
+# to main so the discovery-engine 0.3.x graph stays consistent with workbench @ main.
+viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main" }
 viva-simularium = { git = "https://github.com/vivarium-collective/viva-simularium.git", branch = "main" }
+
+[tool.uv]
+# Keep discovery-engine on the 0.3.x line graph-wide when the [workspace] extra is
+# installed (matches viva-superpowers @ main). No effect on a core-only install.
+override-dependencies = ["viva-discovery-engine>=0.3,<0.4"]

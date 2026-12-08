@@ -1,5 +1,5 @@
 # REPO-SPECIFIC (intentionally de-stamped from viva-template): this workspace
-# publishes its dashboard/reports with a plain `uv sync --extra dev`. The
+# publishes its dashboard/reports with a plain `uv sync --extra workspace --extra dev`. The
 # provenance stamp is removed so check-workflow-freshness.py skips it.
 
 name: Publish investigation reports
@@ -52,7 +52,7 @@ jobs:
         run: |
           uv venv .venv --python 3.12.9
           source .venv/bin/activate
-          uv sync --extra dev
+          uv sync --extra workspace --extra dev
 
       - name: Generate investigation reports
         id: gen
