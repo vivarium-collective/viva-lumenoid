@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "branches": [
+    {
+      "branch": "bm-vertex-coupling-v1",
+      "slug": "bm-vertex-coupling-v1",
+      "url": "https://vivaworkbench.org/app/?data=https%3A%2F%2Fvivarium-collective.github.io%2Fviva-lumenoid%2Fworkbench%2Fbranch%2Fbm-vertex-coupling-v1",
+      "default": false,
+      "commit": "9eb6f211d10cf533aff3d7faf3d66a877d093455",
+      "published_at": "2026-12-14 17:42 UTC"
+    }
+  ]
+}
