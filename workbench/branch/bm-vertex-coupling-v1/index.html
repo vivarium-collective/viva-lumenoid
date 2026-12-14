@@ -10,14 +10,14 @@
 <link rel="icon" type="image/png" href="assets/vivarium-favicon.png">
 <link rel="shortcut icon" href="assets/vivarium-favicon.png">
 <link rel="apple-touch-icon" href="assets/vivarium-favicon.png">
-<link rel="stylesheet" href="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/style.css">
-<link rel="stylesheet" href="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/chat.css">
-<link rel="stylesheet" href="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/snapshot-readonly.css">
-<link rel="stylesheet" href="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/progress-track.css">
+<link rel="stylesheet" href="/workbench/branch/bm-vertex-coupling-v1/assets/style.css">
+<link rel="stylesheet" href="/workbench/branch/bm-vertex-coupling-v1/assets/chat.css">
+<link rel="stylesheet" href="/workbench/branch/bm-vertex-coupling-v1/assets/snapshot-readonly.css">
+<link rel="stylesheet" href="/workbench/branch/bm-vertex-coupling-v1/assets/progress-track.css">
 <!-- Phone/responsive layer (loaded last so its @media rules win). Ships to the
      live server and every published read-only bundle via publish.py. -->
-<link rel="stylesheet" href="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/responsive.css">
-<link rel="stylesheet" href="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/search-palette.css">
+<link rel="stylesheet" href="/workbench/branch/bm-vertex-coupling-v1/assets/responsive.css">
+<link rel="stylesheet" href="/workbench/branch/bm-vertex-coupling-v1/assets/search-palette.css">
 <!-- Apply the saved light/dark theme before first paint (no flash of light). -->
 <script>(function(){try{var t=localStorage.getItem('viv.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <!-- item 41: when this tab was spawned via ?workspace=/?build= (workspace-picker.js's
@@ -43,7 +43,7 @@
     } catch (e) { /* private mode / no URL support — falls back to default workspace */ }
   })();
 </script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/session.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/session.js"></script>
 <script>
 // Per-workspace branding (rail logo, title, brand text) is resolved
 // server-side at GET / and is NOT re-applied by any client script. The
@@ -2382,7 +2382,7 @@ a.viv-bs-commit:hover { text-decoration: underline; }
         <button class="btn-mini" onclick="_popoutLoom('composite-explore-frame')" title="Open in a separate window. If it opens as a tab, your browser's 'open new pages as tabs' preference is overriding the popup hint (Safari → Tabs → 'Open pages in tabs instead of windows' → set to 'Manually').">Pop out &#8599;</button>
       </div>
       <iframe id="composite-explore-frame"
-              src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/bigraph-loom/index.html"
+              src="/workbench/branch/bm-vertex-coupling-v1/bigraph-loom/index.html"
               title="Composite Explorer"
               style="width:100%;height:calc(100vh - 84px - var(--viv-ai-bottom, 0px) - var(--viv-code-bottom, 0px));min-height:520px;border:1px solid #ddd;background:#fff"></iframe>
     </div>
@@ -2966,7 +2966,7 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
      local-server mode (default) fetches from the same-origin /api/* endpoints.
      Hosted mode (sub-projects #2/#3) will set a different config here. -->
 
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-lumenoid", basePath: "/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1", inputsDownloadBase: "https://github.com/vivarium-collective/viva-lumenoid/raw/bm-vertex-coupling-v1/workspace", provenance: {"repo_slug": "vivarium-collective/viva-lumenoid", "repo_url": "https://github.com/vivarium-collective/viva-lumenoid", "commit": "9eb6f211d10cf533aff3d7faf3d66a877d093455", "commit_url": "https://github.com/vivarium-collective/viva-lumenoid/commit/9eb6f211d10cf533aff3d7faf3d66a877d093455", "branch": "bm-vertex-coupling-v1", "lockfile": "uv.lock@362f351d9dd7", "generated_at": "2026-12-14 17:42 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-lumenoid", basePath: "/workbench/branch/bm-vertex-coupling-v1", inputsDownloadBase: "https://github.com/vivarium-collective/viva-lumenoid/raw/bm-vertex-coupling-v1/workspace", provenance: {"repo_slug": "vivarium-collective/viva-lumenoid", "repo_url": "https://github.com/vivarium-collective/viva-lumenoid", "commit": "9eb6f211d10cf533aff3d7faf3d66a877d093455", "commit_url": "https://github.com/vivarium-collective/viva-lumenoid/commit/9eb6f211d10cf533aff3d7faf3d66a877d093455", "branch": "bm-vertex-coupling-v1", "lockfile": "uv.lock@362f351d9dd7", "generated_at": "2026-12-14 18:13 UTC"} };</script>
 
 <!-- Derive the global URL prefix from the (possibly publish-injected) config.
      Many renderers prefix workspace-root-absolute links (/studies/, /api/)
@@ -2977,99 +2977,99 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
      SEPARATE tag after the config line publish.py rewrites, so it always reads
      the injected basePath. -->
 <script>window.__BASE_PATH__ = (window.__DASH_CONFIG__ && window.__DASH_CONFIG__.basePath) || "";</script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/data-source.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/backend-features.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/render-helpers.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/toast.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/plugins-market.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/confirm-modal.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/server-reload.js" onerror="/* reload watcher unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/client.js" onerror="/* live mode unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/data-source.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/backend-features.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/render-helpers.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/toast.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/plugins-market.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/confirm-modal.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/server-reload.js" onerror="/* reload watcher unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/client.js" onerror="/* live mode unavailable */"></script>
 <!-- recent-runs.js: live "Recent runs" panel on the workspace-home view, fed by
      the runner's artifact `db`. Loads AFTER data-source.js (its onRecentRuns seam).
      Fail-soft: self-hides when there is no db / no injected runner-db config. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/recent-runs.js" onerror="/* recent-runs panel unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/aig-graph.js" onerror="/* aig-graph unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/audit.js" onerror="/* audit view unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/col-resize.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/recent-runs.js" onerror="/* recent-runs panel unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/aig-graph.js" onerror="/* aig-graph unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/audit.js" onerror="/* audit view unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/col-resize.js"></script>
 <!-- chat-core.js provides the shared dock math (VivChatCore); panel-dock.js the shared
      dockable-panel engine (VivPanelDock). Both must load BEFORE process-code.js and
      chat.js, which build their panels on them. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/chat-core.js" onerror="/* chat/dock core unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/panel-dock.js" onerror="/* dockable panels unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/process-code.js" onerror="/* process-code panel unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/perfetto-open.js" onerror="/* trace action unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/sim-table.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/progress-track.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/chat-core.js" onerror="/* chat/dock core unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/panel-dock.js" onerror="/* dockable panels unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/process-code.js" onerror="/* process-code panel unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/perfetto-open.js" onerror="/* trace action unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/sim-table.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/progress-track.js"></script>
 <!-- composite-card.js: the shared composite-card renderer (extracted from
      walkthrough.js, study-spine-reorg Task 6) — MUST load before
      walkthrough.js, which now calls these functions as globals rather than
      defining them itself. Also loaded on study-detail.html so the Model tab
      renders the identical Full/Grid composite card. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/composite-card.js" onerror="/* composite-card unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/composite-card.js" onerror="/* composite-card unavailable */"></script>
 <!-- loom-embed.js: the single source for the loom embed glue (_openCompositeLoomInline
      + _compositeStateUrl + auto-height). MUST load before walkthrough.js, which now
      calls these as globals instead of duplicating them. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/loom-embed.js" onerror="/* loom-embed unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/checklist-select.js" onerror="/* checklist-select unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/walkthrough.js" onerror="/* walkthrough unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/ecosystem-map.js" onerror="/* ecosystem map unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/argument-graph.js" onerror="/* argument graph view unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/discovery-cycle.js" onerror="/* discovery cycle panel unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/tab-freshness.js" onerror="/* tab freshness unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/loom-embed.js" onerror="/* loom-embed unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/checklist-select.js" onerror="/* checklist-select unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/walkthrough.js" onerror="/* walkthrough unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/ecosystem-map.js" onerror="/* ecosystem map unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/argument-graph.js" onerror="/* argument graph view unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/discovery-cycle.js" onerror="/* discovery cycle panel unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/tab-freshness.js" onerror="/* tab freshness unavailable */"></script>
 <!-- hub-url.js: pretty, shareable URLs on the published hub — the address bar
      tracks the open workspace / investigation / study, so copying the URL shares
      the exact view. No-op off the hub (__DASH_CONFIG__.mode !== "snapshot"). -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/hub-url.js" onerror="/* hub pretty URLs unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/hub-url.js" onerror="/* hub pretty URLs unavailable */"></script>
 <!-- studies-panel.js: the dockable Studies-browser panel (VivPanelDock). Loads
      AFTER panel-dock.js (the engine) and walkthrough.js (which renders the study
      tree it hosts). -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/studies-panel.js" onerror="/* studies panel unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/study-panel.js" onerror="/* study panel unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/studies-panel.js" onerror="/* studies panel unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/study-panel.js" onerror="/* study panel unavailable */"></script>
 <!-- registry-panel.js: the dockable "Registry" browser panel (VivPanelDock). Loads
      AFTER panel-dock.js (engine), composite-card.js + walkthrough.js (the card
      renderers + _showRegistryCard it drives), and data-source.js. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/registry-panel.js" onerror="/* registry panel unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/mobile-nav.js" onerror="/* mobile-nav unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/registry-panel.js" onerror="/* registry panel unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/mobile-nav.js" onerror="/* mobile-nav unavailable */"></script>
 <!-- mobile-panels.js: phone-only bottom bar that launches + switches the dockable
      panels (Studies/Chat/Code/Graph). Loads AFTER the panels it drives. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/mobile-panels.js" onerror="/* mobile panel switcher unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/search-palette.js" onerror="/* global search unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/github-login.js" onerror="/* github-login unavailable */"></script><div id="viv-compose-flow" role="status" aria-live="polite"
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/mobile-panels.js" onerror="/* mobile panel switcher unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/search-palette.js" onerror="/* global search unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/github-login.js" onerror="/* github-login unavailable */"></script><div id="viv-compose-flow" role="status" aria-live="polite"
      style="display:none;position:fixed;left:16px;right:16px;bottom:16px;margin-left:auto;z-index:2000;max-width:420px;padding:10px 14px;cursor:pointer;
             border-radius:8px;background:var(--panel,#fff);color:var(--text,#1a1a1a);border:1px solid var(--border,#d0d0d4);
             box-shadow:0 6px 24px rgba(0,0,0,0.16);white-space:pre-wrap;font-size:0.85em"></div>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/compose-signin.js" onerror="/* compose-api sign-in unavailable */"></script><script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/compose-build.js" onerror="/* commit and build unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/compose-signin.js" onerror="/* compose-api sign-in unavailable */"></script><script src="/workbench/branch/bm-vertex-coupling-v1/assets/compose-build.js" onerror="/* commit and build unavailable */"></script>
 <!-- chat-core.js already loaded above (shared by panel-dock.js + process-code.js). -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/ai-models.js" onerror="/* chat unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/chat.js" onerror="/* chat unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/ai-login.js" onerror="/* ai-login unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/ai-models.js" onerror="/* chat unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/chat.js" onerror="/* chat unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/ai-login.js" onerror="/* ai-login unavailable */"></script>
 <!-- workspace-switcher.js is intentionally not loaded: the left-rail dropdown
      it used to drive has been repurposed into the investigation switcher
      (investigation-switcher.js). The /api/workspaces endpoints remain available
      for CLI tooling. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/investigation-switcher.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/branch-source.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/investigation-switcher.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/branch-source.js"></script>
 <!-- Encode this tab's workspace materialization state in the favicon + title
      (session-per-tab): ready / ⏳ preparing / ⚠️ failed. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/session-status.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/workspace-picker.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/about-pop.js"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/viv-context.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/session-status.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/workspace-picker.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/about-pop.js"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/viv-context.js"></script>
 <!-- Plugin loader: registers enabled plugins' panels/assets from /api/plugins/manifest. Generic; never edited per-plugin. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/plugin-loader.js" onerror="/* plugins unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/plugin-loader.js" onerror="/* plugins unavailable */"></script>
 <!-- Rail customize: per-workspace show/hide/reorder of rail entries + EXTENSIONS
      overflow. Loads AFTER plugin-loader.js so plugin rows exist when overflow is computed. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/rail-customize.js" onerror="/* rail customize unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/rail-customize.js" onerror="/* rail customize unavailable */"></script>
 <!-- Configurable rail: tab registry → responsive overflow, per-tab placement, and its
      Settings UI. viv-surface places each tab (registered by the panel modules, which
      load before it); rail-tabs is the registry, rail-placement the per-tab store. -->
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/viv-surface.js" onerror="/* viv surface unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/rail-tabs.js" onerror="/* rail tabs unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/rail-surface-bootstrap.js" onerror="/* rail surface bootstrap unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/rail-overflow.js" onerror="/* rail overflow unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/rail-placement.js" onerror="/* rail placement unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/rail-placement-ui.js" onerror="/* rail placement UI unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/viv-surface.js" onerror="/* viv surface unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/rail-tabs.js" onerror="/* rail tabs unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/rail-surface-bootstrap.js" onerror="/* rail surface bootstrap unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/rail-overflow.js" onerror="/* rail overflow unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/rail-placement.js" onerror="/* rail placement unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/rail-placement-ui.js" onerror="/* rail placement UI unavailable */"></script>
 <!-- Inline expert-feedback for the SPA investigation view: the shared engine
      (static/study-feedback.js) decorates the investigation brief's tab panels
      (Overview/Verdict/Background/Narrative/Decisions…) with a hover-corner 💬.
@@ -3146,9 +3146,9 @@ window.__VIVA_FB_CONFIG__ = (function () {
   };
 })();
 </script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/study-feedback.js" onerror="/* inline feedback unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/inline-edit.js" onerror="/* inline edit unavailable */"></script>
-<script src="/viva-lumenoid/workbench/branch/bm-vertex-coupling-v1/assets/capability-dock.js" onerror="/* capability dock unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/study-feedback.js" onerror="/* inline feedback unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/inline-edit.js" onerror="/* inline edit unavailable */"></script>
+<script src="/workbench/branch/bm-vertex-coupling-v1/assets/capability-dock.js" onerror="/* capability dock unavailable */"></script>
 <script>
 // Initialize drop zones once walkthrough.js is loaded.
 document.addEventListener("DOMContentLoaded", function() {

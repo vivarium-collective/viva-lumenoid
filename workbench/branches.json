@@ -2,12 +2,20 @@
   "schema": 1,
   "branches": [
     {
+      "branch": "main",
+      "slug": "",
+      "url": "https://vivaworkbench.org/app/?data=https%3A%2F%2Fviva-lumenoid.vivaworkbench.org",
+      "default": true,
+      "commit": "57bb079acc2cf899d2e9f0ae05a0a6c5b3f45f1b",
+      "published_at": "2026-12-14 03:15 UTC"
+    },
+    {
       "branch": "bm-vertex-coupling-v1",
       "slug": "bm-vertex-coupling-v1",
-      "url": "https://vivaworkbench.org/app/?data=https%3A%2F%2Fvivarium-collective.github.io%2Fviva-lumenoid%2Fworkbench%2Fbranch%2Fbm-vertex-coupling-v1",
+      "url": "https://vivaworkbench.org/app/?data=https%3A%2F%2Fviva-lumenoid.vivaworkbench.org%2Fworkbench%2Fbranch%2Fbm-vertex-coupling-v1",
       "default": false,
       "commit": "9eb6f211d10cf533aff3d7faf3d66a877d093455",
-      "published_at": "2026-12-14 17:42 UTC"
+      "published_at": "2026-12-14 18:13 UTC"
     }
   ]
 }
