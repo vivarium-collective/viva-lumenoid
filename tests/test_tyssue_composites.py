@@ -18,7 +18,8 @@ def test_closed_lumenoid_registered():
     assert "viva_lumenoid.composites.closed_lumenoid" in _REGISTRY
 
 
-def _build_and_step(cid, step=True, n_steps=1):
+def _build(cid):
+    """Build a registered tyssue composite; return (composite, EulerSolver node)."""
     import viva_lumenoid.composites  # noqa: F401  (registers generators)
     from process_bigraph.composite_generator import (
         _REGISTRY, apply_core_extensions, build_generator,
@@ -31,10 +32,25 @@ def _build_and_step(cid, step=True, n_steps=1):
     doc = build_generator(entry, None, core=core)
     state = doc["state"] if isinstance(doc, dict) and "state" in doc else doc
     comp = Composite({"state": state}, core=core)
-    node = comp.state["Tyssue"]["instance"]
+    return comp, comp.state["Tyssue"]["instance"]
+
+
+def _step(comp, n_steps=1):
+    """Advance the composite n_steps solver intervals (each Euler step must not raise).
+
+    The EulerSolver Process has interval 1.0 and fires only once accumulated time
+    reaches it, so a few small updates (e.g. 5 x 0.01) never call it and the mesh
+    silently stays at its initial state.
+    """
+    interval = float(comp.state["Tyssue"]["interval"])
+    for _ in range(n_steps):
+        comp.update({}, interval)
+
+
+def _build_and_step(cid, step=True, n_steps=1):
+    comp, node = _build(cid)
     if step:
-        for _ in range(n_steps):
-            comp.update({}, 0.01)  # each Euler step must not raise
+        _step(comp, n_steps)
     return node
 
 
@@ -77,6 +93,35 @@ def test_tyssue_2d_sheet_runs():
     import numpy as np
     heights = np.asarray(node.eptm.face_df["height"], dtype=float)
     assert np.isfinite(heights).all(), "face height: non-finite values present"
+
+
+def _max_vertex_displacement(cid, n_steps=3):
+    """Step a composite through _step and return how far its vertices moved."""
+    import numpy as np
+    comp, node = _build(cid)
+    eptm = node.eptm
+    before = eptm.vert_df[eptm.coords].to_numpy(dtype=float).copy()
+    _step(comp, n_steps)
+    after = eptm.vert_df[eptm.coords].to_numpy(dtype=float)
+    assert np.isfinite(after).all(), f"{cid}: non-finite vertex positions after stepping"
+    return float(np.abs(after - before).max())
+
+
+@pytest.mark.parametrize("cid", ["tyssue_3d_monolayer", "closed_lumenoid"])
+def test_tyssue_composite_vertices_move_when_stepped(cid):
+    """Stepping must actually run the EulerSolver: vertices move. (The solver fires
+    only once accumulated time reaches its interval; below that, geometry stays frozen.)"""
+    _need_tyssue()
+    assert _max_vertex_displacement(cid) > 0.0, f"{cid}: no vertex moved; the solver did not run"
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=(
+    "workspace/datasets/cross_section.hf5 stores vert_df.is_active as NaN, and tyssue "
+    "sets eptm.active_verts once at construction from is_active == 1, so the "
+    "EulerSolver has 0/24 movable vertices. Remove this mark when the mesh is fixed."))
+def test_tyssue_2d_sheet_vertices_move_when_stepped():
+    _need_tyssue()
+    assert _max_vertex_displacement("tyssue_2d_sheet") > 0.0
 
 
 def test_tyssue_composites_step_stably():
