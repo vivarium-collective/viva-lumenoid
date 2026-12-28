@@ -174,13 +174,14 @@ def beads_gif(frames: list[dict], out_path: str, title: str = "actomyosin cortex
 
 
 # -- tyssue epithelial mesh -------------------------------------------------- #
-def capture_tyssue(composite_id: str, steps=16, dt=0.02) -> list[dict]:
-    """Step a Tyssue composite, capturing vertex positions + edges per frame."""
+def capture_tyssue(composite_id: str, steps=16) -> list[dict]:
+    """Capture vertex positions + edges of a Tyssue composite: the built mesh, then
+    one frame per solver interval (steps + 1 frames)."""
     import viva_lumenoid.composites  # noqa: F401
     from process_bigraph.composite_generator import _REGISTRY, apply_core_extensions, build_generator
     from bigraph_schema import allocate_core
     from process_bigraph import Composite
-    from .tyssue_coupling import _patch_numpy_cross_2d
+    from .tyssue_coupling import _patch_numpy_cross_2d, step_one_interval
     _patch_numpy_cross_2d()
     e = _REGISTRY[composite_id]; core = apply_core_extensions(e, allocate_core())
     doc = build_generator(e, None, core=core)
@@ -189,12 +190,14 @@ def capture_tyssue(composite_id: str, steps=16, dt=0.02) -> list[dict]:
     coords = list(eptm.coords)
     edges = eptm.edge_df[["srce", "trgt"]].to_numpy(dtype=int)
     frames = []
-    for i in range(steps):
-        comp.update({}, dt)
+    t = 0.0
+    for i in range(steps + 1):
+        if i:
+            t += step_one_interval(comp)
         pos = eptm.vert_df[coords].to_numpy(dtype=float)
         if pos.shape[1] == 2:
             pos = np.column_stack([pos, np.zeros(len(pos))])
-        frames.append({"t": i * dt, "positions": pos.copy(), "edges": edges})
+        frames.append({"t": t, "positions": pos.copy(), "edges": edges})
     return frames
 
 
