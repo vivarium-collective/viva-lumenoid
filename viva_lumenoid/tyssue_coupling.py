@@ -33,6 +33,18 @@ def _patch_numpy_cross_2d():
     _np._viva_cross2d_patched = True
 
 
+def step_one_interval(comp) -> float:
+    """Advance a tyssue composite by one EulerSolver interval; return the interval.
+
+    The solver fires only once accumulated time reaches its interval, so stepping by
+    a smaller dt leaves the mesh unchanged until enough steps add up."""
+    interval = float(comp.state["Tyssue"]["interval"])
+    # Overshoot by a hair: repeated steps of exactly 0.05 add up to 0.39999…, just
+    # short of the due time 0.4, and the solver would skip that step.
+    comp.update({}, interval * (1 + 1e-9))
+    return interval
+
+
 def register_tyssue(core):
     """Core extension: make ``local:EulerSolver`` + the tyssue types resolvable."""
     _patch_numpy_cross_2d()

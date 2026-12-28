@@ -43,7 +43,7 @@ def gen_tyssue(slug, composite_id, title):
     from viva_lumenoid.tyssue_coupling import _patch_numpy_cross_2d
     from viva_lumenoid.tyssue_simularium import tyssue_frames, write_tyssue_trajectory
     _patch_numpy_cross_2d()
-    return write_tyssue_trajectory(tyssue_frames(composite_id, steps=18, dt=0.02), _out(slug), title)
+    return write_tyssue_trajectory(tyssue_frames(composite_id, steps=18), _out(slug), title)
 
 
 def _bead_frames(process, n, getter, steps):

@@ -13,14 +13,16 @@ import pathlib
 import numpy as np
 
 
-def tyssue_frames(composite_id: str, steps: int = 20, dt: float = 0.02) -> list[dict]:
-    """Build the Tyssue composite, step it, capture vertex positions per step."""
+def tyssue_frames(composite_id: str, steps: int = 20) -> list[dict]:
+    """Capture vertex positions of a Tyssue composite: the built mesh, then one frame
+    per solver interval (steps + 1 frames)."""
     import viva_lumenoid.composites  # noqa: F401  (registers generators)
     from process_bigraph.composite_generator import (
         _REGISTRY, apply_core_extensions, build_generator,
     )
     from bigraph_schema import allocate_core
     from process_bigraph import Composite
+    from .tyssue_coupling import step_one_interval
 
     entry = _REGISTRY[composite_id]
     core = apply_core_extensions(entry, allocate_core())
@@ -32,12 +34,16 @@ def tyssue_frames(composite_id: str, steps: int = 20, dt: float = 0.02) -> list[
     coords = list(eptm.coords)
 
     frames = []
-    for i in range(steps):
-        comp.update({}, dt)
+    t = 0.0
+    for i in range(steps + 1):
+        if i:
+            t += step_one_interval(comp)
         pos = eptm.vert_df[coords].to_numpy(dtype=float)
         if pos.shape[1] == 2:
             pos = np.column_stack([pos, np.zeros(len(pos))])
-        frames.append({"t": i * dt, "positions": pos})
+        # copy: to_numpy can return a view of the live mesh, which would make every
+        # frame show the last step
+        frames.append({"t": t, "positions": pos.copy()})
     return frames
 
 
