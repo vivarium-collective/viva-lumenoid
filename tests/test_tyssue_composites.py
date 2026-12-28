@@ -18,8 +18,11 @@ def test_closed_lumenoid_registered():
     assert "viva_lumenoid.composites.closed_lumenoid" in _REGISTRY
 
 
-def _build(cid):
-    """Build a registered tyssue composite; return (composite, EulerSolver node)."""
+def _build(cid, interval_scale=1.0):
+    """Build a registered tyssue composite; return (composite, EulerSolver node).
+
+    ``interval_scale`` multiplies the composite's default solver interval.
+    """
     import viva_lumenoid.composites  # noqa: F401  (registers generators)
     from process_bigraph.composite_generator import (
         _REGISTRY, apply_core_extensions, build_generator,
@@ -31,6 +34,8 @@ def _build(cid):
     core = apply_core_extensions(entry, allocate_core())  # registers the tyssue engine
     doc = build_generator(entry, None, core=core)
     state = doc["state"] if isinstance(doc, dict) and "state" in doc else doc
+    if interval_scale != 1.0:
+        state["Tyssue"]["interval"] = interval_scale * state["Tyssue"].get("interval", 1.0)
     comp = Composite({"state": state}, core=core)
     return comp, comp.state["Tyssue"]["instance"]
 
@@ -38,9 +43,8 @@ def _build(cid):
 def _step(comp, n_steps=1):
     """Advance the composite n_steps solver intervals (each Euler step must not raise).
 
-    The EulerSolver Process has interval 1.0 and fires only once accumulated time
-    reaches it, so a few small updates (e.g. 5 x 0.01) never call it and the mesh
-    silently stays at its initial state.
+    The EulerSolver fires only once accumulated time reaches its interval, so updates
+    that add up to less never call it and the mesh silently stays at its initial state.
     """
     interval = float(comp.state["Tyssue"]["interval"])
     for _ in range(n_steps):
@@ -122,6 +126,29 @@ def test_tyssue_composite_vertices_move_when_stepped(cid):
 def test_tyssue_2d_sheet_vertices_move_when_stepped():
     _need_tyssue()
     assert _max_vertex_displacement("tyssue_2d_sheet") > 0.0
+
+
+@pytest.mark.parametrize("cid", ["tyssue_3d_monolayer", "closed_lumenoid"])
+def test_tyssue_default_interval_is_resolved(cid):
+    """Halving the default solver interval must not change the relaxed shape: the
+    RMS vertex difference at t = 1 stays below 5% of the RMS displacement."""
+    import numpy as np
+    _need_tyssue()
+
+    def positions_after(t_end, interval_scale):
+        comp, node = _build(cid, interval_scale)
+        eptm = node.eptm
+        start = eptm.vert_df[eptm.coords].to_numpy(dtype=float).copy()
+        comp.run(t_end)
+        return start, eptm.vert_df[eptm.coords].to_numpy(dtype=float).copy()
+
+    def rms(d):
+        return float(np.sqrt((d ** 2).sum(axis=1).mean()))
+
+    start, default = positions_after(1.0, 1.0)
+    _, halved = positions_after(1.0, 0.5)
+    error = rms(default - halved) / rms(halved - start)
+    assert error < 0.05, f"{cid}: halving the interval changes the shape by {error:.1%}"
 
 
 def test_tyssue_composites_step_stably():
